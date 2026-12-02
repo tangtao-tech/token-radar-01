@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Launch Radar — Out-of-Sample Valuation &amp; Net EV Terminal</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div class="app-shell">
+  <header class="topbar">
+    <div class="brand">
+      <svg class="brand-icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <circle cx="12" cy="12" r="9"/>
+        <circle cx="12" cy="12" r="4"/>
+        <line x1="12" y1="12" x2="18.5" y2="5.5"/>
+      </svg>
+      <div>
+        <h1>Token Launch Radar</h1>
+        <p class="subtitle">Out-of-sample log-linear valuation, 90% CI &amp; costed Net EV farming terminal</p>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <span id="asOfBadge" class="pill pill-muted">Snapshot: --</span>
+      <span id="wlBadge" class="pill pill-accent">Watchlist: --</span>
+      <button id="openBenchBtn" class="btn btn-ghost" type="button">Tokened Benchmarks</button>
+      <button id="openMethodBtn" class="btn btn-primary" type="button">Model Calibration</button>
+    </div>
+  </header>
+
+  <section id="kpiGrid" class="kpi-grid" aria-label="Summary metrics"></section>
+  <section id="fitBar" class="fit-bar" aria-label="Live fitted model summary"></section>
+
+  <section class="toolbar" aria-label="Filters and sorting">
+    <div class="toolbar-row">
+      <label class="field search-field">
+        <span>Search</span>
+        <input id="searchInput" type="search" placeholder="Protocol, slug, or chain...">
+      </label>
+      <label class="field">
+        <span>Category</span>
+        <select id="catSelect"><option value="">All Categories</option></select>
+      </label>
+      <label class="field">
+        <span>Chain</span>
+        <select id="chainSelect"><option value="">All Chains</option></select>
+      </label>
+      <label class="field">
+        <span>Capital Tier</span>
+        <select id="capSelect">
+          <option value="">All Tiers</option>
+          <option value="300">$300</option>
+          <option value="1000">$1,000</option>
+          <option value="2500">$2,500</option>
+          <option value="5000">$5,000</option>
+        </select>
+      </label>
+      <label class="field">
+        <span>Risk Hygiene</span>
+        <select id="riskSelect">
+          <option value="">All Protocols</option>
+          <option value="clean">Clean Only (No Flags)</option>
+          <option value="flagged">Has Risk Flag</option>
+        </select>
+      </label>
+    </div>
+    <div class="toolbar-toggles">
+      <button id="wlToggle" class="chip" type="button" aria-pressed="false">Watchlist Only (40)</button>
+      <button id="evToggle" class="chip" type="button" aria-pressed="false">Positive Net EV Only</button>
+      <button id="resetFiltersBtn" class="btn-link" type="button">Reset Filters</button>
+      <span id="resultCount" class="result-count">Showing -- rows</span>
+    </div>
+  </section>
+
+  <main class="table-wrap">
+    <table class="radar-table">
+      <thead>
+        <tr>
+          <th class="num"><button class="sort-btn active" data-sort="rank" type="button">Rank</button></th>
+          <th>Protocol &amp; Hygiene</th>
+          <th>Category / Chain</th>
+          <th class="num"><button class="sort-btn" data-sort="tvl" type="button">TVL</button></th>
+          <th class="num"><button class="sort-btn" data-sort="growth" type="button">7d Δ</button></th>
+          <th class="num"><button class="sort-btn" data-sort="implied" type="button">Implied FDV &amp; 90% CI</button></th>
+          <th class="num"><button class="sort-btn" data-sort="odds" type="button">1Y Odds</button></th>
+          <th class="num"><button class="sort-btn" data-sort="ev" type="button">Net EV ($)</button></th>
+          <th class="num"><button class="sort-btn" data-sort="age" type="button">Age</button></th>
+        </tr>
+      </thead>
+      <tbody id="boardBody"></tbody>
+    </table>
+  </main>
+</div>
+
+<div id="drawerBackdrop" class="backdrop hidden"></div>
+
+<aside id="detailDrawer" class="drawer hidden" aria-label="Protocol detail">
+  <div class="drawer-head">
+    <div>
+      <div id="detailBadges" class="badge-row"></div>
+      <h2 id="detailTitle">--</h2>
+      <p id="detailSub" class="muted">--</p>
+    </div>
+    <button id="closeDetailBtn" class="icon-btn" type="button" aria-label="Close detail">&times;</button>
+  </div>
+  <div id="detailBody" class="drawer-body"></div>
+</aside>
+
+<aside id="methodDrawer" class="drawer drawer-wide hidden" aria-label="Model calibration and benchmarks">
+  <div class="drawer-head">
+    <div>
+      <h2 id="methodTitle">Model Calibration &amp; Out-of-Sample Proof</h2>
+      <p class="muted">Zero hardcoded parameters — fitted live via 5-fold cross-validation</p>
+    </div>
+    <button id="closeMethodBtn" class="icon-btn" type="button" aria-label="Close calibration">&times;</button>
+  </div>
+  <div id="methodBody" class="drawer-body"></div>
+</aside>
+
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
